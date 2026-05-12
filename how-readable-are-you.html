@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Readable Are You? | Based on the 1904 Clever Hans Experiment</title>
+<meta name="description" content="A horse fooled all of Germany by reading invisible body language cues. 120 years later, you're still leaking signals. Take the test.">
+<meta property="og:title" content="How Readable Are You?">
+<meta property="og:description" content="In 1904, a horse read humans better than they read themselves. Take this quiz to find out your readability score.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#faf9f6;--bg2:#f0eeea;--bg3:#fff;
+--text:#1a1a18;--text2:#6b6a65;--text3:#9c9b96;
+--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.15);
+--green:#1D9E75;--green-bg:#E1F5EE;--green-dark:#085041;
+--blue:#378ADD;--blue-bg:#E6F1FB;--blue-dark:#0C447C;
+--amber:#EF9F27;--amber-bg:#FAEEDA;--amber-dark:#633806;
+--red:#E24B4A;--red-bg:#FCEBEB;--red-dark:#791F1F;
+--purple:#534AB7;--purple-bg:#EEEDFE;
+--radius:10px;--radius-lg:14px;
+}
+@media(prefers-color-scheme:dark){
+:root{
+--bg:#141413;--bg2:#1e1e1c;--bg3:#262624;
+--text:#e8e7e3;--text2:#9c9b96;--text3:#6b6a65;
+--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+--green-bg:#0a2e22;--blue-bg:#0a1f33;--amber-bg:#2a1e08;--red-bg:#2a1010;--purple-bg:#1a1833;
+--green-dark:#9FE1CB;--blue-dark:#85B7EB;--amber-dark:#FAC775;--red-dark:#F09595;
+}
+}
+body{
+font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+padding:24px 16px;
+}
+.container{max-width:520px;width:100%}
+.intro{text-align:center;padding:2rem 0}
+.intro-icon{
+width:64px;height:64px;border-radius:50%;background:var(--bg2);
+display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;
+font-size:28px;color:var(--text2);
+}
+.intro h1{
+font-family:'DM Serif Display',serif;font-size:clamp(28px,6vw,36px);
+font-weight:400;line-height:1.2;margin:0 0 12px;color:var(--text);
+}
+.intro p{font-size:15px;color:var(--text2);line-height:1.7;margin:0 0 2rem;max-width:440px;margin-left:auto;margin-right:auto}
+.btn{
+background:var(--text);color:var(--bg);border:none;border-radius:var(--radius);
+padding:14px 32px;font-size:15px;font-family:inherit;font-weight:500;
+cursor:pointer;transition:opacity 0.2s,transform 0.1s;
+}
+.btn:hover{opacity:0.85}
+.btn:active{transform:scale(0.97)}
+.btn-outline{
+background:transparent;color:var(--text);border:1px solid var(--border2);
+}
+.btn-outline:hover{background:var(--bg2)}
+.hidden{display:none}
+.progress{display:flex;gap:6px;margin:0 0 1.5rem}
+.prog-dot{height:4px;flex:1;border-radius:2px;background:var(--border);transition:background 0.4s}
+.prog-dot.done{background:var(--green)}
+.prog-dot.current{background:var(--blue)}
+.q-card{
+background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);
+padding:1.5rem;margin-bottom:1rem;
+animation:fadeUp 0.35s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-size:12px;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase;margin:0 0 10px}
+.q-text{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;line-height:1.4;margin:0 0 6px;color:var(--text)}
+.q-ctx{font-size:13px;color:var(--text2);line-height:1.6;margin:0 0 20px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+padding:14px 16px;font-size:14px;color:var(--text);cursor:pointer;
+text-align:left;font-family:inherit;transition:border-color 0.2s,background 0.2s;
+display:flex;align-items:center;gap:12px;line-height:1.4;
+}
+.opt:hover{border-color:var(--border2)}
+.opt .key{
+width:26px;height:26px;border-radius:50%;background:var(--bg);
+border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;
+font-size:12px;color:var(--text2);flex-shrink:0;font-weight:500;transition:all 0.2s;
+}
+.opt.sel{border-color:var(--blue);background:var(--blue-bg)}
+.opt.sel .key{background:var(--blue);color:#fff;border-color:var(--blue)}
+.result{animation:fadeUp 0.5s ease}
+.score-display{text-align:center;padding:2rem 0 1.5rem}
+.score-num{font-family:'DM Serif Display',serif;font-size:clamp(56px,14vw,72px);font-weight:400;line-height:1}
+.score-label{font-size:14px;color:var(--text2);margin:8px 0 0}
+.r-title{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;text-align:center;margin:0 0 8px;color:var(--text)}
+.r-desc{font-size:14px;color:var(--text2);text-align:center;line-height:1.7;margin:0 0 2rem;max-width:440px;margin-left:auto;margin-right:auto}
+.bench{margin:0 0 1.5rem}
+.bench-head{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin:0 0 14px;display:flex;align-items:center;gap:6px}
+.b-row{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.b-label{font-size:13px;color:var(--text2);width:130px;flex-shrink:0}
+.b-track{flex:1;height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.b-fill{height:100%;border-radius:4px;width:0;transition:width 1s ease}
+.b-val{font-size:13px;font-weight:500;width:40px;text-align:right;flex-shrink:0}
+.insight{
+background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);
+padding:1rem 1.25rem;margin:0 0 1rem;
+}
+.insight .i-title{font-size:13px;font-weight:500;color:var(--text);margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.insight .i-body{font-size:13px;color:var(--text2);margin:0;line-height:1.6}
+.share{
+background:var(--bg2);border-radius:var(--radius);padding:1.25rem;
+text-align:center;margin:1.5rem 0 0;
+}
+.share p{font-size:13px;color:var(--text2);margin:0 0 10px}
+.share .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.credit{text-align:center;margin:2rem 0 0;font-size:12px;color:var(--text3)}
+.credit a{color:var(--text2);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div id="intro" class="intro">
+  <div class="intro-icon"><i class="ti ti-eye" aria-hidden="true"></i></div>
+  <h1>How readable are you?</h1>
+  <p>In 1904, a horse named Clever Hans fooled all of Germany into thinking he could do math. He couldn't. He was reading invisible body language cues that humans didn't know they were sending. 120 years later, you're still leaking signals. Take this 5-question test to find out how much.</p>
+  <button class="btn" id="startBtn">Start the test</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="progress" id="progress"></div>
+  <div id="qCard"></div>
+</div>
+
+<div id="result" class="hidden"></div>
+
+</div>
+
+<script>
+const QS=[
+{q:"You're bluffing in a card game. What do you naturally do?",
+ctx:"Poker players call these 'tells' \u2014 involuntary signals that betray your hand. Professional players spend years learning to suppress them.",
+opts:[
+{t:"I stay completely still and control my face",s:2},
+{t:"I act casual and chat more than usual",s:3},
+{t:"I fidget with chips or cards without realizing",s:5},
+{t:"Honestly, I have no idea what I do",s:4}
+]},
+{q:"Someone gives you a gift you don\u2019t like. How fast can people tell?",
+ctx:"Research shows micro-expressions of true emotion flash across your face in 1/25th of a second \u2014 before you can even begin to fake a smile.",
+opts:[
+{t:"Nobody ever knows \u2014 I'm a great actor",s:1},
+{t:"Close friends can tell, strangers can't",s:3},
+{t:"Most people probably catch it",s:4},
+{t:"It's written all over my face instantly",s:5}
+]},
+{q:"You\u2019re in a meeting and you disagree with your boss. What does your body do?",
+ctx:"Studies show 98% of people display involuntary nonverbal leakage when concealing strong feelings. Your body has opinions it doesn\u2019t ask you about.",
+opts:[
+{t:"I lean back and cross my arms without thinking",s:5},
+{t:"My face stays neutral but my leg starts bouncing",s:4},
+{t:"I nod along but apparently my eyes give me away",s:3},
+{t:"I genuinely control my body language well",s:1}
+]},
+{q:"You know the answer in a group quiz but you\u2019re trying not to give it away. What happens?",
+ctx:"This is exactly what happened with Clever Hans. The questioner knew the answer and the horse could read the involuntary tension in their posture as they counted toward the right number.",
+opts:[
+{t:"People always look at me and say 'you know it, don't you?'",s:5},
+{t:"I can keep it hidden unless someone watches me closely",s:3},
+{t:"I unconsciously mouth the answer or lean forward",s:4},
+{t:"I'm genuinely unreadable \u2014 poker face",s:1}
+]},
+{q:"You\u2019re lying to someone you\u2019re close to. How long before they catch on?",
+ctx:"People who know you well have calibrated to your baseline behavior. Any deviation from your normal pattern becomes a signal they read automatically.",
+opts:[
+{t:"Almost immediately \u2014 they always know",s:5},
+{t:"Within the conversation usually",s:4},
+{t:"Only if they're paying close attention",s:2},
+{t:"I can maintain it indefinitely",s:1}
+]}
+];
+
+let cur=0,ans=[];
+const KEYS=['A','B','C','D'];
+
+function prog(){
+const el=document.getElementById('progress');
+el.innerHTML=QS.map((_,i)=>{
+let c='prog-dot';
+if(i<cur)c+=' done';else if(i===cur)c+=' current';
+return '<div class="'+c+'"></div>';
+}).join('');
+}
+
+function renderQ(){
+prog();
+const q=QS[cur];
+document.getElementById('qCard').innerHTML=
+'<div class="q-card">'+
+'<p class="q-num">Question '+(cur+1)+' of 5</p>'+
+'<p class="q-text">'+q.q+'</p>'+
+'<p class="q-ctx">'+q.ctx+'</p>'+
+'<div class="opts">'+
+q.opts.map((o,i)=>
+'<button class="opt" data-i="'+i+'">'+
+'<span class="key">'+KEYS[i]+'</span>'+
+'<span>'+o.t+'</span>'+
+'</button>'
+).join('')+
+'</div></div>';
+document.querySelectorAll('.opt').forEach(b=>{
+b.addEventListener('click',()=>pick(+b.dataset.i));
+});
+}
+
+function pick(i){
+document.querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',j===i));
+ans[cur]=QS[cur].opts[i].s;
+setTimeout(()=>{cur++;cur<QS.length?renderQ():showResult();},450);
+}
+
+function showResult(){
+document.getElementById('quiz').classList.add('hidden');
+const total=ans.reduce((a,b)=>a+b,0);
+const pct=Math.round((total/25)*100);
+let title,desc,color,colorBg;
+if(pct>=80){
+title="You're an open book";
+desc="Clever Hans would have read you like a children\u2019s picture book. Your body broadcasts your thoughts louder than your words \u2014 and you probably don\u2019t even realize it. The good news? Awareness is the first step. Now you know what Hans knew in 1904.";
+color='var(--red)';colorBg='var(--red-bg)';
+}else if(pct>=60){
+title="You leak more than you think";
+desc="You\u2019re somewhere between transparent and controlled. In casual settings, people around you are picking up signals you don\u2019t know you\u2019re sending. Clever Hans operated at 89% accuracy reading cues like yours \u2014 and his questioners had no idea either.";
+color='var(--amber)';colorBg='var(--amber-bg)';
+}else if(pct>=40){
+title="Harder to read than most";
+desc="You\u2019ve got better control than the average person, but you\u2019re not invisible. Close friends and sharp observers can still catch your micro-expressions. Pfungst found that even at distance, some signals still leaked through. You\u2019re at about that threshold.";
+color='var(--blue)';colorBg='var(--blue-bg)';
+}else{
+title="Certified unreadable";
+desc="Either you have exceptional emotional control, or you might be underestimating how much you reveal. Remember: Clever Hans\u2019s questioners were also convinced they weren\u2019t giving anything away. Even Pfungst himself couldn\u2019t stop leaking cues once he knew the answers.";
+color='var(--green)';colorBg='var(--green-bg)';
+}
+
+const r=document.getElementById('result');
+r.classList.remove('hidden');
+r.innerHTML=
+'<div class="result">'+
+'<div class="score-display">'+
+'<p class="score-num" style="color:'+color+'">'+pct+'%</p>'+
+'<p class="score-label">readability score</p>'+
+'</div>'+
+'<p class="r-title">'+title+'</p>'+
+'<p class="r-desc">'+desc+'</p>'+
+
+'<div class="bench">'+
+'<p class="bench-head"><i class="ti ti-chart-bar" style="font-size:14px" aria-hidden="true"></i> Your score vs the research</p>'+
+bRow('You',pct,color)+
+bRow('Clever Hans',89,'var(--green)')+
+bRow('Drug-sniffing dogs',85,'var(--purple)')+
+bRow('Hidden questioner',6,'var(--text3)')+
+'</div>'+
+
+'<div class="insight">'+
+'<p class="i-title"><i class="ti ti-bulb" style="font-size:16px" aria-hidden="true"></i> The real insight</p>'+
+'<p class="i-body">Clever Hans wasn\u2019t clever. WE were readable. And 120 years later, drug dogs still exploit the same human flaw. The horse didn\u2019t learn math \u2014 he learned us. And we still haven\u2019t learned that about ourselves.</p>'+
+'</div>'+
+
+'<div class="share">'+
+'<p>Screenshot your score and tag <strong>@raghav.prasad_</strong></p>'+
+'<div class="btns">'+
+'<button class="btn-outline btn" onclick="reset()"><i class="ti ti-refresh" style="font-size:14px;vertical-align:-1px" aria-hidden="true"></i> Retake</button>'+
+'</div>'+
+'</div>'+
+
+'<p class="credit">Built by <a href="https://instagram.com/raghav.prasad_" target="_blank">@raghav.prasad_</a> | Data from Pfungst (1907)</p>'+
+'</div>';
+
+setTimeout(()=>{
+document.querySelectorAll('.b-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});
+},150);
+}
+
+function bRow(label,val,color){
+return '<div class="b-row">'+
+'<span class="b-label">'+label+'</span>'+
+'<div class="b-track"><div class="b-fill" data-w="'+val+'" style="background:'+color+';"></div></div>'+
+'<span class="b-val" style="color:'+color+'">'+val+'%</span>'+
+'</div>';
+}
+
+function reset(){
+cur=0;ans=[];
+document.getElementById('result').classList.add('hidden');
+document.getElementById('result').innerHTML='';
+document.getElementById('quiz').classList.remove('hidden');
+renderQ();
+}
+
+document.getElementById('startBtn').addEventListener('click',()=>{
+document.getElementById('intro').classList.add('hidden');
+document.getElementById('quiz').classList.remove('hidden');
+renderQ();
+});
+</script>
+</body>
+</html>
